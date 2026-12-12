@@ -8,6 +8,7 @@ Docker images for building and testing C++ projects with selected GCC and Clang 
 | --- | --- |
 | GCC | `gcc-10`, `gcc-11`, `gcc-12`, `gcc-13`, `gcc-14`, `gcc-15`, `gcc-16` |
 | Clang | `clang-11`, `clang-12`, `clang-13`, `clang-14`, `clang-15`, `clang-16`, `clang-17`, `clang-18`, `clang-19`, `clang-20`, `clang-21`, `clang-22`, `clang-23` |
+| IWYU | `iwyu-17` |
 
 Each image is published for `linux/amd64`.
 
@@ -58,8 +59,19 @@ docker build \
   clang/
 ```
 
+Build an include-what-you-use image, with the toolchain built from the pinned revision over the LLVM 17 packages for Ubuntu 22.04 (jammy):
+
+```sh
+docker build \
+  --build-arg BASE_IMAGE=ubuntu:22.04 \
+  --build-arg LLVM_VERSION=17 \
+  --build-arg IWYU_REF=f25caa280dc3277c4086ec345ad279a2463fea0f \
+  --tag compiler-images:iwyu-17 \
+  iwyu/
+```
+
 ## Publishing
 
 GitHub Actions builds and pushes the matrix of images on pushes to `main` and through manual workflow dispatch. The workflow is defined in [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
 
-The Docker build contexts are [`gcc/`](gcc/) and [`clang/`](clang/). Both images include the common command-line tools needed by the build environment: CA certificates, `curl`, `git`, and `make`.
+The Docker build contexts are [`gcc/`](gcc/), [`clang/`](clang/) and [`iwyu/`](iwyu/). Both the compiler images and the include-what-you-use image include the common command-line tools needed by the build environment: CA certificates, `curl`, `git`, and `make`.
