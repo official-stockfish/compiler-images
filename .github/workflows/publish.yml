@@ -104,7 +104,7 @@ jobs:
             install_clang: true
           - name: clang-23
             context: clang
-            base_image: ubuntu:rolling
+            base_image: ubuntu:26.04
             clang_version: "23"
             install_clang: true
 
