@@ -20,6 +20,7 @@ RUN apt-get update \
         clang-${LLVM_VERSION} \
         libc++-${LLVM_VERSION}-dev \
         libclang-${LLVM_VERSION}-dev \
+        llvm-${LLVM_VERSION}-dev \
     && git clone https://github.com/include-what-you-use/include-what-you-use.git /tmp/include-what-you-use \
     && git -C /tmp/include-what-you-use checkout "${IWYU_REF}" \
     && cmake -S /tmp/include-what-you-use -B /tmp/include-what-you-use/build \
